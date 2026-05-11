@@ -1,0 +1,12 @@
+# @package model
+
+_target_: src.models.moe.SwitchTransformerMoE
+
+# Switch Transformer MoE configuration
+input_dim: 30  # Will be overridden by data config
+output_dim: 2  # Will be overridden by data config
+num_experts: 4
+expert_hidden_dim: 64
+load_balance_weight: 0.01
+dropout: 0.1
+activation: "relu"

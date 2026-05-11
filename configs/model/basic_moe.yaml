@@ -1,0 +1,14 @@
+# @package model
+
+_target_: src.models.moe.MixtureOfExperts
+
+# Model architecture
+input_dim: 30  # Will be overridden by data config
+output_dim: 2  # Will be overridden by data config
+num_experts: 4
+expert_hidden_dim: 64
+top_k: 2
+load_balance_weight: 0.01
+dropout: 0.1
+activation: "relu"
+expert_dropout: 0.0

@@ -1,0 +1,38 @@
+# @package training
+
+# Training configuration
+num_epochs: 100
+early_stopping_patience: 10
+log_interval: 100
+
+# Optimizer configuration
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+
+# Scheduler configuration
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  mode: "min"
+  factor: 0.5
+  patience: 5
+  verbose: true
+
+# Loss function
+criterion:
+  _target_: torch.nn.CrossEntropyLoss
+
+# Task type
+task_type: "classification"  # classification, regression
+
+# Checkpointing
+checkpoint:
+  save_best: true
+  save_last: true
+  save_interval: 10
+
+# Evaluation
+evaluation:
+  metrics: ["accuracy", "f1", "precision", "recall"]
+  expert_analysis: true

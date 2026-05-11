@@ -1,0 +1,13 @@
+# @package model
+
+_target_: src.models.moe.GLaMMoE
+
+# GLaM-style MoE configuration
+input_dim: 30  # Will be overridden by data config
+output_dim: 2  # Will be overridden by data config
+num_experts: 8
+expert_hidden_dim: 128
+top_k: 2
+load_balance_weight: 0.01
+dropout: 0.1
+activation: "gelu"

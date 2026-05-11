@@ -1,0 +1,22 @@
+# @package data
+
+_target_: src.data.data_loader.create_synthetic_dataset
+
+# Synthetic dataset configuration
+task_type: "classification"  # classification, regression
+n_samples: 1000
+n_features: 20
+n_classes: 2
+noise: 0.1
+test_size: 0.2
+random_state: 42
+
+# Data processing
+preprocessing:
+  scale_features: true
+  encode_labels: true
+
+# Data loading
+batch_size: 32
+val_ratio: 0.1
+shuffle_train: true
